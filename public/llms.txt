@@ -1,0 +1,36 @@
+# PCDA — Panagu Community Development Association
+
+## About
+The Panagu Community Development Association (PCDA) is a community-led NGO based in
+Sugarr Village, Sumgilbar LLG, Madang Province, Papua New Guinea.
+
+## Mission
+To empower the Panagu community through sustainable development, education, and
+self-reliance initiatives.
+
+## Motto
+"Prosperity through Self Reliance"
+
+## Leadership
+- Nathan Karagos — President
+- John Karagos — Vice President
+
+## Location
+Sugarr Village, Sumgilbar LLG, Madang Province, Papua New Guinea
+
+## Pages
+- / — Homepage with hero, about preview, featured projects
+- /about — Full organisation story, mission, values, leadership, location
+- /projects — All published community development projects
+- /projects/[slug] — Individual project detail with images, video, impact
+- /contact — Contact information and how to get involved
+
+## Focus Areas
+- Community infrastructure
+- Agriculture and food security
+- Education and skills development
+- Clean water and sanitation
+- Village and school development
+
+## Contact
+See /contact for current contact details.

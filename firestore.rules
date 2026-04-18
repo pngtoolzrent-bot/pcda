@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Site settings — public read, admin write only
+    match /siteSettings/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Projects — public read for published, admin full access
+    match /projects/{docId} {
+      allow read: if resource.data.published == true || request.auth != null;
+      allow write: if request.auth != null;
+    }
+
+    // Pages — public read, admin write
+    match /pages/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Users — authenticated only
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

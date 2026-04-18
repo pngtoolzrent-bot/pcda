@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+
+  --color-forest-dark: #1f3f22;
+  --color-forest: #2f6432;
+  --color-forest-light: #437f46;
+  --color-earth: #9a5f34;
+  --color-sand: #f4e7c4;
+  --color-cream: #fdfbf5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-cream);
+    color: #1a1a1a;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-forest-700 text-white px-6 py-3 font-body font-semibold text-sm tracking-wide uppercase transition-all duration-200 hover:bg-forest-800 hover:shadow-lg active:scale-95;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border-2 border-forest-700 text-forest-700 px-6 py-3 font-body font-semibold text-sm tracking-wide uppercase transition-all duration-200 hover:bg-forest-700 hover:text-white active:scale-95;
+  }
+
+  .btn-earth {
+    @apply inline-flex items-center gap-2 bg-earth-600 text-white px-6 py-3 font-body font-semibold text-sm tracking-wide uppercase transition-all duration-200 hover:bg-earth-700 hover:shadow-lg active:scale-95;
+  }
+
+  .section-label {
+    @apply font-body text-xs font-semibold tracking-[0.2em] uppercase text-earth-600;
+  }
+
+  .prose-pcda {
+    @apply font-body text-base leading-relaxed text-stone-700 [&>p]:mb-4 [&>p:last-child]:mb-0;
+  }
+}
+
+/* Fade-in animation for page transitions */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s ease-out forwards;
+}
+
+.animate-fade-up-delay-1 { animation-delay: 0.1s; opacity: 0; }
+.animate-fade-up-delay-2 { animation-delay: 0.2s; opacity: 0; }
+.animate-fade-up-delay-3 { animation-delay: 0.3s; opacity: 0; }
+
+/* Subtle texture overlay for hero sections */
+.texture-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
